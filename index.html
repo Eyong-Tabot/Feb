@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Girlfriend?</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #5a3d5c;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.92);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            padding: 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            color: #d63384;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .admin-panel {
+            margin: 25px 0;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 12px;
+            border: 2px dashed #d63384;
+            display: none;
+        }
+        
+        .admin-panel.active {
+            display: block;
+        }
+        
+        .admin-panel h3 {
+            color: #d63384;
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+        
+        .password-input {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 15px;
+        }
+        
+        .password-input input {
+            padding: 12px 15px;
+            font-size: 1rem;
+            border: 2px solid #ffc1d6;
+            border-radius: 8px;
+            width: 200px;
+            text-align: center;
+        }
+        
+        .admin-btn {
+            padding: 12px 25px;
+            background-color: #d63384;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .admin-btn:hover {
+            background-color: #b52a6e;
+            transform: translateY(-3px);
+        }
+        
+        .name-input {
+            margin: 25px 0;
+            padding: 15px;
+            background-color: #fff9fb;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(214, 51, 132, 0.1);
+            display: none;
+        }
+        
+        .name-input.active {
+            display: block;
+        }
+        
+        .name-input label {
+            display: block;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #d63384;
+        }
+        
+        .name-input input {
+            width: 100%;
+            padding: 12px 15px;
+            font-size: 1.3rem;
+            border: 2px solid #ffc1d6;
+            border-radius: 8px;
+            text-align: center;
+            color: #5a3d5c;
+            transition: all 0.3s;
+        }
+        
+        .name-input input:focus {
+            outline: none;
+            border-color: #d63384;
+            box-shadow: 0 0 0 3px rgba(214, 51, 132, 0.2);
+        }
+        
+        .message {
+            font-size: 1.4rem;
+            line-height: 1.6;
+            margin: 30px 0;
+            padding: 0 10px;
+            color: #5a3d5c;
+        }
+        
+        .girl-name {
+            color: #d63384;
+            font-weight: bold;
+            font-size: 1.6rem;
+        }
+        
+        .buttons-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+            position: relative;
+            min-height: 120px;
+        }
+        
+        .btn {
+            padding: 18px 45px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .yes-btn {
+            background: linear-gradient(to right, #36d17e, #2ab56d);
+            color: white;
+        }
+        
+        .no-btn {
+            background: linear-gradient(to right, #ff6b6b, #ff4757);
+            color: white;
+            position: absolute;
+        }
+        
+        .yes-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(54, 209, 126, 0.4);
+        }
+        
+        .no-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(255, 107, 107, 0.4);
+        }
+        
+        .yes-btn:active {
+            transform: translateY(0);
+        }
+        
+        .no-btn:active {
+            transform: translateY(0);
+        }
+        
+        .celebration {
+            margin-top: 30px;
+            padding: 20px;
+            display: none;
+            animation: fadeIn 1s;
+        }
+        
+        .celebration-gif {
+            max-width: 300px;
+            border-radius: 15px;
+            margin: 0 auto 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        .celebration-message {
+            font-size: 2rem;
+            color: #d63384;
+            font-weight: bold;
+            margin-top: 15px;
+            animation: pulse 1.5s infinite;
+        }
+        
+        .hearts {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .heart {
+            position: absolute;
+            color: #ff6b9d;
+            font-size: 20px;
+            opacity: 0;
+            animation: float 6s linear infinite;
+        }
+        
+        .admin-indicator {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: #f8f9fa;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            color: #d63384;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+        }
+        
+        .admin-indicator:hover {
+            background-color: #e9ecef;
+            transform: rotate(45deg);
+        }
+        
+        .lock-icon {
+            color: #6c757d;
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+        
+        .dancing-section {
+            margin: 30px 0;
+            padding: 15px;
+            background: linear-gradient(135deg, #fff9fb, #ffeef4);
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(214, 51, 132, 0.1);
+        }
+        
+        .dancing-gif {
+            max-width: 350px;
+            border-radius: 15px;
+            margin: 0 auto;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .dancing-title {
+            font-size: 1.5rem;
+            color: #d63384;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes float {
+            0% {
+                top: 100%;
+                opacity: 0;
+                transform: translateX(0) rotate(0deg);
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                top: -10%;
+                opacity: 0;
+                transform: translateX(100px) rotate(360deg);
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 25px 20px;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .btn {
+                padding: 15px 35px;
+                font-size: 1.3rem;
+            }
+            
+            .buttons-container {
+                min-height: 180px;
+            }
+            
+            .password-input {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .password-input input {
+                width: 100%;
+                max-width: 250px;
+            }
+            
+            .dancing-gif {
+                max-width: 280px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="admin-indicator" id="admin-indicator" title="Admin Access">
+            <i class="fas fa-user-lock"></i>
+        </div>
+        
+        <h1><i class="fas fa-heart"></i> A Special Question <i class="fas fa-heart"></i></h1>
+        
+        <!-- Admin Panel - Hidden by default, requires password -->
+        <div class="admin-panel" id="admin-panel">
+            <h3><i class="fas fa-lock"></i> Admin Access</h3>
+            <p>Enter password to edit the name:</p>
+            <div class="password-input">
+                <input type="password" id="password-input" placeholder="Enter admin password">
+                <button class="admin-btn" id="login-btn">Access</button>
+            </div>
+            <div id="password-error" style="color: red; font-size: 0.9rem; display: none;">
+                Incorrect password. Try again.
+            </div>
+        </div>
+        
+        <!-- Name Input - Only visible after admin login -->
+        <div class="name-input" id="name-input">
+            <label for="name-field">Enter her name here (Admin Only):</label>
+            <input type="text" id="name-field" placeholder="Type the name of the girl" value="Sarah">
+            <button class="admin-btn" id="save-name-btn" style="margin-top: 15px;">Save & Lock</button>
+            <div class="lock-icon">
+                <i class="fas fa-lock"></i> This section is locked for the recipient
+            </div>
+        </div>
+        
+        <!-- Main Proposal Message -->
+        <div class="message">
+            Dear <span class="girl-name" id="girl-name">Sarah</span>,<br><br>
+            From the moment I met you, my world has been brighter and more beautiful. 
+            Every day with you feels special, and I can't imagine my life without you.<br><br>
+            Will you do me the incredible honor of being my girlfriend?
+        </div>
+        
+        <!-- Buttons for the girl to respond -->
+        <div class="buttons-container" id="buttons-container">
+            <button class="btn yes-btn" id="yes-btn">
+                <i class="fas fa-heart"></i> YES!
+            </button>
+            <button class="btn no-btn" id="no-btn">
+                <i class="fas fa-times"></i> No
+            </button>
+        </div>
+        
+        <!-- Celebration section (shown when she says YES) -->
+        <div class="celebration" id="celebration">
+            <img src="https://media.giphy.com/media/26tknCqiJrBQG6DrC/giphy.gif" alt="Celebration" class="celebration-gif">
+            <div class="celebration-message">
+                She said YES! <i class="fas fa-heart"></i>
+            </div>
+        </div>
+        
+        <!-- Dancing GIF Section (Replaces "How it works") -->
+        <div class="dancing-section">
+            <img src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif" alt="Happy Dance" class="dancing-gif">
+            <div class="dancing-title">Let's Dance Together! 💃🕺</div>
+            <p style="margin-top: 10px; color: #5a3d5c;">This is how happy I'd be if you said yes!</p>
+        </div>
+        
+        <!-- Floating hearts container -->
+        <div class="hearts" id="hearts"></div>
+    </div>
+
+    <script>
+        // DOM elements
+        const adminIndicator = document.getElementById('admin-indicator');
+        const adminPanel = document.getElementById('admin-panel');
+        const passwordInput = document.getElementById('password-input');
+        const loginBtn = document.getElementById('login-btn');
+        const passwordError = document.getElementById('password-error');
+        const nameInputSection = document.getElementById('name-input');
+        const nameField = document.getElementById('name-field');
+        const saveNameBtn = document.getElementById('save-name-btn');
+        const girlName = document.getElementById('girl-name');
+        const yesBtn = document.getElementById('yes-btn');
+        const noBtn = document.getElementById('no-btn');
+        const celebration = document.getElementById('celebration');
+        const buttonsContainer = document.getElementById('buttons-container');
+        const heartsContainer = document.getElementById('hearts');
+        
+        // Admin password - Change this to your own password
+        const ADMIN_PASSWORD = "love123";
+        
+        // Track admin login state
+        let isAdminLoggedIn = false;
+        
+        // Admin indicator click - shows admin panel
+        adminIndicator.addEventListener('click', function() {
+            adminPanel.classList.toggle('active');
+            // Clear password field when opening
+            passwordInput.value = '';
+            passwordError.style.display = 'none';
+        });
+        
+        // Admin login functionality
+        loginBtn.addEventListener('click', function() {
+            const enteredPassword = passwordInput.value;
+            
+            if (enteredPassword === ADMIN_PASSWORD) {
+                // Success - show name input section
+                isAdminLoggedIn = true;
+                adminPanel.classList.remove('active');
+                nameInputSection.classList.add('active');
+                passwordError.style.display = 'none';
+            } else {
+                // Show error
+                passwordError.style.display = 'block';
+                passwordInput.value = '';
+                passwordInput.focus();
+            }
+        });
+        
+        // Also allow Enter key for password submission
+        passwordInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                loginBtn.click();
+            }
+        });
+        
+        // Save the name and lock the admin section
+        saveNameBtn.addEventListener('click', function() {
+            const newName = nameField.value.trim();
+            
+            if (newName) {
+                // Update the name in the proposal message
+                girlName.textContent = newName;
+                
+                // Hide the name input section
+                nameInputSection.classList.remove('active');
+                isAdminLoggedIn = false;
+                
+                // Show a confirmation message
+                alert(`Name has been set to "${newName}". The name selection is now locked for the recipient.`);
+            } else {
+                alert("Please enter a valid name.");
+                nameField.focus();
+            }
+        });
+        
+        // Update the name in real-time as admin types (optional)
+        nameField.addEventListener('input', function() {
+            if (isAdminLoggedIn) {
+                girlName.textContent = this.value || 'Beautiful';
+            }
+        });
+        
+        // Celebration when she says YES
+        yesBtn.addEventListener('click', function() {
+            // Show celebration
+            celebration.style.display = 'block';
+            
+            // Create floating hearts
+            createHearts();
+            
+            // Play a celebration sound (optional)
+            playCelebrationSound();
+            
+            // Hide the buttons
+            yesBtn.style.display = 'none';
+            noBtn.style.display = 'none';
+            
+            // Update the celebration message with the correct name
+            const name = girlName.textContent;
+            document.querySelector('.celebration-message').innerHTML = 
+                `${name} said YES! <i class="fas fa-heart"></i>`;
+                
+            // Change the dancing GIF to a more celebratory one
+            document.querySelector('.dancing-gif').src = "https://media.giphy.com/media/xT0xeMA62E1XIlup68/giphy.gif";
+            document.querySelector('.dancing-title').innerHTML = "WE'RE DANCING WITH JOY! 💃🕺❤️";
+            document.querySelector('.dancing-section p').innerHTML = "This is how happy we'll be together!";
+        });
+        
+        // Make the NO button move when clicked
+        noBtn.addEventListener('click', function() {
+            moveNoButton();
+        });
+        
+        // Also make it move when mouse hovers over it
+        noBtn.addEventListener('mouseover', function() {
+            // Only move sometimes on hover (70% chance)
+            if (Math.random() > 0.3) {
+                moveNoButton();
+            }
+        });
+        
+        // Function to move the NO button to a random position
+        function moveNoButton() {
+            const containerRect = buttonsContainer.getBoundingClientRect();
+            const buttonRect = noBtn.getBoundingClientRect();
+            
+            // Calculate max positions
+            const maxX = containerRect.width - buttonRect.width;
+            const maxY = containerRect.height - buttonRect.height;
+            
+            // Generate random position within container
+            const randomX = Math.floor(Math.random() * maxX);
+            const randomY = Math.floor(Math.random() * maxY);
+            
+            // Apply new position
+            noBtn.style.left = `${randomX}px`;
+            noBtn.style.top = `${randomY}px`;
+            
+            // Change button text occasionally
+            const messages = ["No", "Are you sure?", "Think again!", "Maybe?", "Yes is better!", "Please?"];
+            const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+            noBtn.innerHTML = `<i class="fas fa-times"></i> ${randomMessage}`;
+        }
+        
+        // Function to create floating hearts animation
+        function createHearts() {
+            // Clear any existing hearts
+            heartsContainer.innerHTML = '';
+            
+            // Create 30 hearts
+            for (let i = 0; i < 30; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.innerHTML = '<i class="fas fa-heart"></i>';
+                
+                // Random position and animation delay
+                const left = Math.random() * 100;
+                const delay = Math.random() * 5;
+                const duration = 3 + Math.random() * 4;
+                
+                heart.style.left = `${left}%`;
+                heart.style.animationDelay = `${delay}s`;
+                heart.style.animationDuration = `${duration}s`;
+                
+                heartsContainer.appendChild(heart);
+            }
+            
+            // Keep creating hearts every 2 seconds for 10 seconds
+            let heartInterval = setInterval(() => {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.innerHTML = '<i class="fas fa-heart"></i>';
+                
+                const left = Math.random() * 100
